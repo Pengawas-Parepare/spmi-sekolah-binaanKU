@@ -33,11 +33,6 @@ a.btn{text-decoration:none;display:inline-block}
 dialog{max-width:420px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:20px}
 dialog h2{margin:0 0 8px;font-size:1.1rem}
 .rowx{margin:6px 0}
-#dop{max-width:560px;width:calc(100% - 24px)}
-.brow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 4px;border-bottom:1px solid var(--line)}.brow:last-child{border-bottom:0}
-.brow .tx{flex:1;min-width:0}.brow small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
-.btabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}.btabs .btn.on{background:var(--brand);color:var(--brand-ink)}
-.bstat{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.bstat span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:.78rem;color:var(--muted)}
 dialog h3{margin:14px 0 6px;font-size:.95rem}
 dialog ol{padding-left:20px;margin:0 0 14px}
 html{color-scheme:light dark}
@@ -154,34 +149,33 @@ tr:target td,tr.flash td{background:var(--warn-bg)}
 <div class="who"><button class="btn lg pg" data-login="pengawas">Pengawas</button><button class="btn lg sk" data-login="sekolah">Satuan Pendidikan</button></div>
 <p id="lmsg" style="color:#d9364a;min-height:1.4em;margin:0"></p>
 <button class="btn go" id="reqp" hidden>Ajukan sebagai pengawas</button>
-<p class="note">Pertama kali? Tekan Pengawas atau Satuan Pendidikan, lalu daftar dengan nama, email, dan kata sandi. Pendaftaran menunggu persetujuan: pengawas oleh admin utama, operator oleh pengawas sekolahnya.</p>
+<p class="note">Masuk dengan email dan kata sandi. Pengawas didaftarkan oleh admin utama. Operator memilih sekolahnya, lalu menunggu persetujuan pengawas.</p>
 <button class="btn" id="out" hidden>Akun saya</button>
 </div>
 <svg class="cv-wave" viewBox="0 0 580 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C150 0 330 56 580 8V46H0z" fill="#0b2a6b"/><path d="M0 30C150 0 330 56 580 8" stroke="#d7a93a" stroke-width="3" fill="none"/></svg>
 <div class="cv-foot"><p><i></i>Mutu Hari Ini, Aset Masa Depan<i></i></p></div>
 </div></div></div>
 
-<div id="vPick" hidden><div class="wrap"><div class="panel hero"><h1>Satuan Pendidikan</h1><p>Pilih pengawas Anda, lalu pilih sekolah Anda. Jika sekolah belum ada di daftar, pilih "Sekolah saya belum ada di daftar" dan isi NPSN serta nama sekolah. Pendaftaran menunggu persetujuan pengawas.</p>
-<div class="who" style="margin-bottom:0"><select id="pp" aria-label="Pengawas" style="padding:10px;min-width:260px;max-width:100%;border-radius:8px"></select></div>
-<div class="who" style="margin-top:8px"><select id="ps" aria-label="Sekolah" style="padding:10px;min-width:260px;max-width:100%;border-radius:8px"></select></div>
-<div class="who" id="pnew" hidden style="margin-top:8px"><input id="pn" placeholder="NPSN" style="padding:10px;width:140px;border-radius:8px;border:1px solid var(--line)"><input id="pnm" placeholder="Nama sekolah" style="padding:10px;min-width:220px;border-radius:8px;border:1px solid var(--line)"></div>
-<div class="who" style="margin-top:8px"><button class="btn lg sk" id="pgo">Masuk</button></div><p id="pmsg" style="min-height:1.4em;margin:0 auto 12px;max-width:520px"></p><button class="btn" id="home3">Halaman awal</button></div></div></div>
+<div id="vPick" hidden><div class="wrap"><div class="panel hero"><h1>Satuan Pendidikan</h1><p>Pilih pengawas pembina dan sekolah Anda lalu masuk. Jika akun Anda belum terdaftar, pendaftaran dikirim ke pengawas untuk disetujui.</p><div class="who" style="flex-direction:column;align-items:center">
+<label class="note" style="margin:0">1. Pilih pengawas pembina</label><select id="pp" style="padding:10px;min-width:260px;max-width:100%;border-radius:8px"></select>
+<label class="note" style="margin:8px 0 0">2. Pilih sekolah Anda</label><select id="ps" style="padding:10px;min-width:260px;max-width:100%;border-radius:8px"></select>
+<button class="btn lg sk" id="pgo" style="margin-top:10px">Masuk</button></div>
+<p id="pmsg" style="min-height:1.4em;margin:0 auto 12px;max-width:520px"></p><button class="btn" id="home3">Halaman awal</button></div></div></div>
 <div id="vDaftar" hidden><div class="wrap">
-<div class="top"><h1>Daftar sekolah binaan anda</h1><span><button class="btn" id="ops" hidden>Tambah sekolah binaan</button> <button class="btn" id="guide">Panduan SPMI</button></span></div>
+<div class="top"><h1>Daftar sekolah binaan anda</h1><span><button class="btn" id="ops" hidden>Kelola akun</button> <button class="btn" id="guide">Panduan SPMI</button></span></div>
 <p class="note">Status validasi di daftar ini sama dengan yang ada di laporan masing-masing sekolah.</p>
-<p id="pnote" hidden style="margin:0 0 12px;padding:8px 12px;border-radius:8px;background:var(--warn-bg);color:var(--warn);font-weight:500"></p>
 <div class="cg" id="cg"></div>
 <div class="tablebox"><table><thead><tr><th>No</th><th>NPSN</th><th>Nama sekolah</th><th>Kabupaten</th><th>Kecamatan</th><th>Jenjang</th><th>Progres validasi</th><th>Aksi</th></tr></thead><tbody id="tl"></tbody></table></div>
 <div class="foot"><button class="btn" id="toDash">Kembali ke dashboard</button> <button class="btn" id="home2">Halaman awal</button></div>
 </div></div>
 <dialog id="dlg"><h2>Panduan SPMI</h2><ol><li>Pengawas menambahkan sekolah binaannya lewat tombol Kelola akun.</li><li>Operator memilih sekolahnya di halaman Satuan Pendidikan lalu mendaftar. Pengawas menyetujui atau menolak.</li><li>Satu sekolah hanya bisa memiliki satu operator. Pengawas bisa menghapus akun operator agar sekolah bisa didaftar ulang.</li><li>Operator mengunggah dokumen (Excel, Word, PDF, foto/gambar, maksimal 10 MB), pengawas memverifikasi. Jika dokumen diganti, status kembali menunggu. Saat menandai Belum valid, pengawas menulis alasannya dan sekolah melihat catatan itu di kolom Validasi.</li></ol><button class="btn" onclick="this.parentNode.close()">Tutup</button></dialog>
-<dialog id="dop"><h2>Kelola sekolah binaan</h2>
-<div id="tpbox" hidden><label class="note">Pengawas yang dikelola:</label> <select id="tpw" style="padding:6px;margin:4px 0;max-width:100%"></select></div>
-<div id="bstat" class="bstat"></div>
-<div id="btabs" class="btabs"></div>
+<dialog id="dop"><h2>Kelola sekolah dan operator</h2>
+<div id="pnbox"><label class="note">Nama pengawas (tampil untuk operator saat mendaftar):</label><input id="pnm" placeholder="Contoh: Makmur Nonci, S.Pd., M.M.Pd." maxlength="100" style="width:100%;padding:8px;margin:4px 0"><button class="btn go" id="pnsv" type="button">Simpan nama</button></div>
+<div id="tpbox" hidden><label class="note">Kelola binaan untuk:</label> <select id="tpw" style="padding:6px;margin:4px 0"></select></div>
+<h3>Sekolah binaan <small id="bcnt" class="note"></small></h3>
 <input id="bq" placeholder="Cari nama atau NPSN" style="width:100%;padding:8px;margin:4px 0">
-<div id="bchk" style="max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:2px 8px"></div>
-<p id="bsrow" style="margin:8px 0" hidden><button class="btn go" id="bsave">Simpan pilihan</button></p>
+<div id="bchk" style="max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px"></div>
+<p style="margin:8px 0"><button class="btn go" id="bsave">Simpan pilihan</button></p>
 <details style="margin:6px 0"><summary>Sekolah tidak ada di daftar? Tambah manual</summary>
 <div style="display:flex;gap:6px;margin:8px 0"><input id="bn" placeholder="NPSN" style="width:110px;padding:8px"><input id="bnm" placeholder="Nama sekolah" style="flex:1;padding:8px"><button class="btn" id="bcus">Tambah</button></div></details>
 <h3>Permintaan operator</h3><div id="rq"></div>
@@ -238,7 +232,6 @@ tr:target td,tr.flash td{background:var(--warn-bg)}
 <input type="file" id="fi" accept=".pdf,image/*" hidden>
 <dialog id="dauth"><h2 id="atl">Masuk</h2>
 <p style="margin:6px 0 10px"><button class="btn go" id="tin" type="button">Masuk</button> <button class="btn" id="tup" type="button">Daftar akun baru</button></p>
-<p id="anote" hidden style="margin:6px 0;padding:8px 12px;border-radius:8px;background:var(--warn-bg);color:var(--warn);font-size:.88rem">Akun pengawas baru perlu disetujui admin utama dulu. Setelah mendaftar, pengajuan Anda otomatis terkirim dan berstatus <b>Menunggu persetujuan admin</b>.</p>
 <input id="anm" placeholder="Nama lengkap" autocomplete="name" style="width:100%;padding:8px;margin:4px 0" hidden>
 <input id="aem" type="email" placeholder="Email" autocomplete="username" style="width:100%;padding:8px;margin:4px 0">
 <div style="position:relative"><input id="apw" type="password" placeholder="Kata sandi (minimal 6 karakter)" autocomplete="current-password" style="width:100%;padding:8px;margin:4px 0"><button class="btn" id="spw" type="button" style="position:absolute;right:4px;top:8px;padding:4px 8px">Lihat</button></div>
@@ -248,7 +241,6 @@ tr:target td,tr.flash td{background:var(--warn-bg)}
 <p style="margin-top:10px"><button class="btn" id="afor" type="button" style="border:0;background:none;text-decoration:underline;padding:0">Lupa kata sandi?</button></p></dialog>
 <dialog id="dacc"><h2>Akun saya</h2><p id="ainfo" class="note"></p>
 <p><button class="btn" id="rver" type="button" hidden>Kirim ulang email verifikasi</button></p>
-<h3>Ubah nama</h3><input id="cnm" placeholder="Nama lengkap" autocomplete="name" style="width:100%;padding:8px;margin:4px 0"><p><button class="btn go" id="cnb" type="button">Simpan nama</button></p>
 <h3>Ubah kata sandi</h3>
 <input id="cpw" type="password" placeholder="Kata sandi saat ini" autocomplete="current-password" style="width:100%;padding:8px;margin:4px 0">
 <input id="npw" type="password" placeholder="Kata sandi baru (minimal 6 karakter)" autocomplete="new-password" style="width:100%;padding:8px;margin:4px 0">
@@ -262,7 +254,7 @@ tr:target td,tr.flash td{background:var(--warn-bg)}
 <input id="lku" placeholder="https://drive.google.com/..." style="width:100%;padding:8px;margin:4px 0"><input id="lkn" placeholder="Nama dokumen (opsional)" style="width:100%;padding:8px;margin:4px 0"></details>
 <p id="lkm" style="min-height:1.4em;margin:4px 0"></p>
 <p><button class="btn go" id="lks" type="button">Simpan</button> <button class="btn" type="button" onclick="this.closest('dialog').close()">Batal</button></p></dialog>
-<dialog id="ded"><h2>Kelola daftar dokumen</h2><p class="note">Hanya admin yang bisa mengubah. Berlaku untuk semua sekolah binaan pengawas pemilik sekolah yang sedang dibuka. Kolom: Tahap, Aktivitas/dokumen yang diminta, Keterangan.</p>
+<dialog id="ded"><h2>Kelola daftar dokumen</h2><p class="note">Berlaku untuk semua sekolah binaan Anda. Kolom: Tahap, Aktivitas/dokumen yang diminta, Keterangan.</p>
 <div id="edl"></div><p style="margin-top:10px"><button class="btn" id="eadd">Tambah aktivitas</button> <button class="btn go" id="esave">Simpan</button> <button class="btn" onclick="this.closest('dialog').close()">Batal</button></p></dialog>
 <dialog id="dnote"><h2>Alasan belum valid</h2><p class="note" id="ntt"></p>
 <p class="note">Tulis bagian yang perlu diperbaiki, misalnya halaman, data, atau tanda tangan yang kurang. Catatan ini terlihat oleh sekolah.</p>
@@ -308,28 +300,21 @@ function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clear
 function fail(){toast("Gagal menyimpan, coba lagi")}
 var LIVE=false,ME={role:"demo",npsn:null,admin:false},BIN={},SUBS={},VER={},REG={},APPR={},DEC={},LD={},OWN={},MR=false,UID=null,USER=null,DB=null,AS=null,upNo=0,SCH=[],cur=null,D=[];
 var DEF=BASE.map(function(r,j){return {id:"a"+(j+1),tahap:r[0],akt:r[1],ket:""}});
-var ADM={},PUB={},PREQ={},AUTOGO=false,WANT=null,ACTS={},PROF={},EDIT=null,AUTH=null,CFG=false,pendingW=null,AUTOREQ=false;
+var MAX_SEKOLAH=15,ADM={},PREQ={},AUTOGO=false,WANT=null,ACTS={},PROF={},EDIT=null,AUTH=null,CFG=false,pendingW=null;
 function actList(p){var l=ACTS[p];return l&&l.length?l:DEF}
 function rows(l){return (l||DEF).map(function(r,j){return {no:j+1,id:r.id,tahap:r.tahap,akt:r.akt,ket:r.ket||"",tgl:"-",st:"menunggu",note:"",file:null}})}
 function demo(){SCH=MASTER.map(function(s,i){var rs=rows();if(i===0)rs.forEach(function(r,j){r.tgl=BASE[j][2];r.file={n:"Dokumen arsip",at:r.tgl};r.st="valid"});return {npsn:s[0],nama:s[1],pw:null,rows:rs}});cur=SCH[0];D=cur.rows}
 function owners(){var o={};Object.keys(BIN).forEach(function(u){var sc=(BIN[u]||{}).schools||{};Object.keys(sc).forEach(function(n){var t=sc[n].ts||0;if(!o[n]||t<o[n].ts)o[n]={uid:u,ts:t,nama:sc[n].nama}})});
   if(OWNERUID)Object.keys(MAS).forEach(function(n){if(!o[n])o[n]={uid:OWNERUID,ts:0,nama:MAS[n],dflt:true}});return o}
-function ownTag(s){if(!LIVE||!ME.owner)return "";var o=OWN[s.npsn]||{},b="display:inline-block;margin-left:6px;padding:1px 9px;border-radius:99px;font-size:.75rem;font-weight:600;";
-  if(o.dflt)return '<span style="'+b+'background:var(--wait-bg);color:var(--wait)">Belum ada pengawas</span>';
-  if(s.pw===UID)return '<span style="'+b+'background:var(--ok-bg);color:var(--ok)">Sekolah binaan admin</span>';
-  return '<span style="'+b+'background:var(--warn-bg);color:var(--warn)">Sekolah binaan: '+esc(pwName(s.pw))+'</span>'}
 function mine(){return SCH.filter(function(s){return !LIVE||ME.owner||s.pw===UID})}
-function bname(u){var a=ADM[u]||{},c=AUTH&&AUTH.currentUser;return (u===UID&&c&&(c.displayName||c.email))||a.name||a.email||(PUB[u]||{}).name||(BIN[u]||{}).name||""}
-function bdoc(pw,sc){var o={schools:sc},n=bname(pw);if(n)o.name=n;return o}
-var SYNCD={};
-function syncNames(){if(!LIVE||!ME.admin)return;Object.keys(ADM).concat(ADM[UID]?[]:[UID]).forEach(function(k){if(!(ME.owner||k===UID))return;var b=BIN[k],nm=bname(k);if(b&&!nm&&!window.NMEMPTY){window.NMEMPTY=1;toast("Ada pengawas tanpa nama/email di data admin. Isi namanya lewat Kelola akun pengawas itu.")}if(!b||!nm||b.name===nm||SYNCD[k+nm])return;SYNCD[k+nm]=1;DB.doc("binaan/"+k).set({name:nm},{merge:true}).then(function(){if(!window.NMOK){window.NMOK=1;toast("Nama pengawas disimpan: "+nm+". Muat ulang halaman satuan pendidikan.")}}).catch(function(e){console.error(e);if(!window.NMERR){window.NMERR=1;toast("Gagal menyimpan nama pengawas ("+(e.code||"error")+"). Periksa aturan tulis koleksi binaan di Firestore.")}})})}
-function pwName(u){var a=ADM[u]||{};return a.name||a.email||"Pengawas lain"}
+function pwName(u){var b=BIN[u]||{},a=ADM[u]||{};return b.nama||a.name||a.email||"Pengawas lain"}
+function bnm(){return (BIN[tp()]||{}).nama||""}
 function pemb(){return !LIVE||(ME.role==="pengawas"&&!!cur&&(ME.owner||cur.pw===UID))}
 function opCan(){return LIVE&&ME.role==="sekolah"&&!!cur&&ME.npsn===cur.npsn}
 function stamp(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};return p(d.getDate())+"-"+p(d.getMonth()+1)+"-"+d.getFullYear()+" "+p(d.getHours())+":"+p(d.getMinutes())}
 function docCell(r){if(!r.file)return "-";if(r.file.url)return '<a class="btn" href="'+esc(r.file.url)+'" target="_blank" rel="noopener noreferrer">Buka dokumen</a><br><small>'+esc(r.file.n)+'</small>';return '<button class="btn" data-doc="'+r.no+'">Lihat/Unduh</button>'}
 function actCell(r){var h="";if(opCan())h+='<button class="btn go" data-up="'+r.no+'">'+(r.file?"Ganti dokumen":"Unggah dokumen")+'</button>'+(r.file?' <button class="btn rm" data-del="'+r.no+'">Hapus dokumen</button>':'');if(pemb())h+='<div class="acts"><button class="btn'+(r.st==="valid"?" on":"")+'" data-set="valid" data-no="'+r.no+'">Valid</button><button class="btn'+(r.st==="belum"?" on":"")+'" data-set="belum" data-no="'+r.no+'">Belum valid</button><button class="btn" data-set="menunggu" data-no="'+r.no+'">Batal validasi</button></div>';return h}
-function pend(){var mm={};(ME.owner?SCH:mine()).forEach(function(s){mm[s.npsn]=1});return Object.keys(REG).filter(function(u){var g=REG[u],d=DEC[u];return (mm[g.npsn]||(g.manual&&!OWN[g.npsn]&&(ME.owner||g.pw===UID)))&&!APPR[g.npsn]&&!(d&&d.npsn===g.npsn&&d.ts>g.ts)}).map(function(u){return {uid:u,npsn:REG[u].npsn,manual:!!(REG[u].manual&&!OWN[REG[u].npsn])}})}
+function pend(){var mm={};(ME.owner?SCH:mine()).forEach(function(s){mm[s.npsn]=1});return Object.keys(REG).filter(function(u){var g=REG[u],d=DEC[u];return mm[g.npsn]&&!APPR[g.npsn]&&!(d&&d.npsn===g.npsn&&d.ts>g.ts)}).map(function(u){return {uid:u,npsn:REG[u].npsn}})}
 function sync(){
   OWN=owners();
   SCH=Object.keys(OWN).sort().map(function(n){return {npsn:n,nama:OWN[n].nama,pw:OWN[n].uid,rows:rows(actList(OWN[n].uid))}});
@@ -344,11 +329,12 @@ function sync(){
     ks.forEach(function(u){if(u!==s.pw&&u.indexOf("seed-")!==0)return;var v=(VER[u]||{})[s.npsn]||{};
       s.rows.forEach(function(r){var x=v[r.id];if(r.file&&x&&x.at===r.file.at){r.st=x.s;r.note=x.s==="belum"?(x.n||""):""}})});
   });
+  if(LIVE&&MR&&ME.admin&&!window.ENSN){window.ENSN=1;var b0=BIN[UID]||{};
+    if(!b0.nama){var u0=AUTH.currentUser;DB.doc("binaan/"+UID).set({schools:b0.schools||{},nama:(u0&&(u0.displayName||u0.email))||"Pengawas"}).catch(function(){})}}
   if(LIVE&&MR&&!AUTOGO){AUTOGO=true;var hh=location.hash.slice(1);
     if(WANT==="pengawas"&&ME.role!=="pengawas"){notPw()}
     else if(!hh||hh==="masuk"||(hh==="pilih"&&ME.npsn&&WANT!=="sekolah")){
       location.hash=(ME.role==="pengawas"&&WANT!=="sekolah")?"daftar":ME.npsn?"sekolah-"+ME.npsn:"pilih"}}
-  if(window.WAITOP&&ME.npsn){window.WAITOP=false;location.hash="sekolah-"+ME.npsn}
   route();if($("dop").open)opList();
 }
 function noteCell(r){if(!r.file||r.st!=="belum")return "";
@@ -393,7 +379,7 @@ function render(){
   summary();
   var fs=$("fTahap"),cv=fs.value,T2=[];D.forEach(function(r){if(T2.indexOf(r.tahap)<0)T2.push(r.tahap)});
   fs.innerHTML='<option value="">Semua tahap</option>'+T2.map(function(t){return '<option>'+esc(t)+'</option>'}).join("");fs.value=cv;
-  $("eacts").hidden=!(LIVE&&ME.owner&&pemb());
+  $("eacts").hidden=!(LIVE&&pemb());
   var q=$("q").value.toLowerCase(),t=$("fTahap").value,s=$("fStatus").value;
   var rows=D.filter(function(r){return (!t||r.tahap===t)&&(!s||r.st===s)&&(!q||r.akt.toLowerCase().indexOf(q)>-1)});
   $("tb").innerHTML=rows.map(function(r){
@@ -440,7 +426,7 @@ function charts(L){var el=$("cg");if(!L.length){el.innerHTML="";return}
 function listView(){var L=mine();charts(L);
   if(LIVE&&MR&&ME.role==="pengawas"&&!L.length&&!window.AUTOOP){window.AUTOOP=1;openOps()}
   $("tl").innerHTML=L.length?L.map(function(s,i){var v=s.rows.filter(function(r){return r.st==="valid"}).length;
-    return '<tr><td class="num">'+(i+1)+'</td><td>'+esc(s.npsn)+'</td><td>'+esc(s.nama)+ownTag(s)+'</td><td>Kota Parepare</td><td>Kec. Bacukiki Barat</td><td>SD</td><td><div class="mini"><div><i style="width:'+Math.round(v/(s.rows.length||1)*100)+'%"></i></div>'+v+'/'+s.rows.length+'</div></td><td><button class="btn go" data-open="'+esc(s.npsn)+'">Lihat laporan SPMI</button>'+(LIVE&&ME.role==="pengawas"&&(ME.owner||s.pw===UID)&&!(OWN[s.npsn]&&OWN[s.npsn].dflt)?' <button class="btn rm" data-bdel="'+esc(s.npsn)+'">Hapus</button>':'')+'</td></tr>'}).join(""):'<tr><td colspan="8" class="empty">Belum ada sekolah binaan.'+(LIVE&&ME.role==="pengawas"?' <button class="btn go" id="ops2">Tambah sekolah binaan</button>':' Tambahkan lewat tombol Kelola akun.')+'</td></tr>';
+    return '<tr><td class="num">'+(i+1)+'</td><td>'+esc(s.npsn)+'</td><td>'+esc(s.nama)+(ME.owner&&s.pw!==UID?' <small class="note">('+esc(pwName(s.pw))+')</small>':'')+'</td><td>Kota Parepare</td><td>Kec. Bacukiki Barat</td><td>SD</td><td><div class="mini"><div><i style="width:'+Math.round(v/(s.rows.length||1)*100)+'%"></i></div>'+v+'/'+s.rows.length+'</div></td><td><button class="btn go" data-open="'+esc(s.npsn)+'">Lihat laporan SPMI</button></td></tr>'}).join(""):'<tr><td colspan="8" class="empty">Belum ada sekolah binaan. Tambahkan lewat tombol Kelola akun.</td></tr>';
 }
 function route(e){
   var h=location.hash.slice(1)||"masuk",R=ME.role,m=/^sekolah-(\d+)$/.exec(h);
@@ -455,56 +441,20 @@ function route(e){
   if(m){cur=find(m[1]);D=cur.rows}
   $("vHome").hidden=h!=="masuk";$("vPick").hidden=h!=="pilih";$("vDaftar").hidden=h!=="daftar";$("vLap").hidden=!m;
   $("back").hidden=LIVE&&R==="sekolah";$("ops").hidden=!(LIVE&&R==="pengawas");
-  if(LIVE&&R==="pengawas"){var n=pend().length+(ME.owner?Object.keys(PREQ).filter(function(u){return !ADM[u]}).length:0);$("ops").textContent="Tambah sekolah binaan dan kelola operator"+(n?" ("+n+")":"");var pp=ME.owner?Object.keys(PREQ).filter(function(u){return !ADM[u]}).length:0;$("pnote").hidden=!pp;if(pp)$("pnote").textContent="Ada "+pp+" pengajuan pengawas baru menunggu persetujuan Anda. Buka Kelola sekolah dan operator, bagian Permintaan pengawas."}
+  if(LIVE&&R==="pengawas"){var n=pend().length+(ME.owner?Object.keys(PREQ).filter(function(u){return !ADM[u]}).length:0);$("ops").textContent="Kelola sekolah dan operator"+(n?" ("+n+")":"")}
   $("role").textContent=!LIVE?"Mode demo: belum terhubung ke akun, perubahan tidak tersimpan.":RL[R]?"Masuk sebagai "+RL[R]:"";
-  if(h==="pilih")fillPick();
+  if(h==="pilih"){var p0=$("pp").value,gr={};SCH.forEach(function(x){(gr[x.pw]=gr[x.pw]||[]).push(x)});
+    var pids=Object.keys(gr).sort(function(a,b){return pwName(a).localeCompare(pwName(b))});
+    $("pp").innerHTML=pids.length?pids.map(function(u){return '<option value="'+esc(u)+'">'+esc(pwName(u))+' ('+gr[u].length+' sekolah)</option>'}).join(""):'<option value="">Belum ada pengawas</option>';
+    if(p0&&gr[p0])$("pp").value=p0;else if(ME.npsn&&OWN[ME.npsn])$("pp").value=OWN[ME.npsn].uid;
+    fillPs()}
   if(h==="daftar")listView();else if(m){$("chip").textContent=cur.nama+", NPSN "+cur.npsn;render()}
   if(e&&e.type)window.scrollTo(0,0);
 }
-function say(t,auto){$("pmsg").textContent=t;$("pmsg").dataset.auto=auto?"1":""}
-function fillPick(){
-  var pvp=$("pp").value,pvs=$("ps").value,uids={};
-  SCH.forEach(function(s){if(s.pw)uids[s.pw]=1});Object.keys(PUB).forEach(function(u){uids[u]=1});
-  var ids=Object.keys(uids),g0=LIVE?REG[UID]:null,d0=LIVE?DEC[UID]:null,ok0=LIVE&&!!ME.npsn;
-  $("pp").innerHTML=ids.length?ids.map(function(u){var nm=(PUB[u]||{}).name||(BIN[u]||{}).name||(ADM[u]||{}).name||(u===OWNERUID?"Admin utama":"Pengawas "+u.slice(0,6));return '<option value="'+esc(u)+'">'+esc(nm)+'</option>'}).join(""):'<option value="">'+(LIVE?"Belum ada pengawas":"Semua sekolah (demo)")+'</option>';
-  var sel=pvp;if(!sel){if(ok0&&OWN[ME.npsn])sel=OWN[ME.npsn].uid;else if(g0&&g0.pw)sel=g0.pw}
-  if(sel&&uids[sel])$("pp").value=sel;
-  var pw=$("pp").value,L=SCH.filter(function(s){return !LIVE||s.pw===pw});
-  $("ps").innerHTML=L.map(function(x){return '<option value="'+esc(x.npsn)+'">'+esc(x.nama)+' ('+esc(x.npsn)+')</option>'}).join("")+(LIVE?'<option value="__baru">Sekolah saya belum ada di daftar</option>':'');
-  var tv=pvs;if(!tv){if(ok0)tv=ME.npsn;else if(g0)tv=OWN[g0.npsn]?g0.npsn:(g0.manual?"__baru":"")}
-  if(tv&&Array.prototype.some.call($("ps").options,function(o){return o.value===tv}))$("ps").value=tv;
-  $("pnew").hidden=$("ps").value!=="__baru";
-  if(g0&&g0.manual&&!OWN[g0.npsn]&&!$("pn").value){$("pn").value=g0.npsn;$("pnm").value=g0.nama||""}
-  if(!LIVE)return;
-  var rj0=!!(g0&&d0&&d0.npsn===g0.npsn&&d0.ts>g0.ts);
-  $("pgo").textContent=ok0?"Masuk":g0?"Cek status":"Kirim pendaftaran";
-  if(g0&&!ok0&&!rj0)window.WAITOP=true;
-  if(!$("pmsg").textContent||$("pmsg").dataset.auto==="1"){
-    var sn=g0?(OWN[g0.npsn]?OWN[g0.npsn].nama:(g0.nama||"")):"";
-    say(ok0?"Akun Anda sudah disetujui. Tekan Masuk.":g0?(rj0?"Pendaftaran Anda ditolak pengawas.":(OWN[g0.npsn]?"Menunggu persetujuan pengawas":"Menunggu pengawas menambahkan sekolah dan menyetujui")+(sn?" untuk "+sn:"")+". Halaman akan terbuka otomatis setelah disetujui."):"Pilih pengawas dan sekolah Anda lalu tekan Kirim pendaftaran. Anda akan menunggu persetujuan.",true)}}
-var DENIED="Pendaftaran ditolak: sekolah ini sudah memiliki operator yang mendaftar sebelumnya dan telah disetujui pengawas. Hubungi pengawas jika akun perlu diganti.";
-async function regNew(){
-  var n=$("pn").value.trim(),nm=$("pnm").value.trim().toUpperCase(),pw=$("pp").value,g=REG[UID],d=DEC[UID],u=AUTH.currentUser;
-  if(!pw){say("Pilih pengawas dulu.");return}
-  if(!/^\d{5,10}$/.test(n)||!nm){say("Isi NPSN (angka) dan nama sekolah.");return}
-  if(OWN[n]){say("Sekolah dengan NPSN itu sudah ada di daftar. Pilih pengawasnya, lalu pilih sekolah dari daftar.");return}
-  if(ME.npsn){say("Akun Anda sudah terhubung ke sekolah lain.");return}
-  if(g&&g.manual&&g.npsn===n&&!(d&&d.npsn===n&&d.ts>g.ts)){say("Pengajuan Anda masih menunggu pengawas menambahkan sekolah dan menyetujui.");return}
-  try{var ax=await DB.doc("appr/"+n).get();if(ax.exists){say(DENIED);return}}catch(e){}
-  DB.doc("reg/"+UID).set({npsn:n,nama:nm,manual:true,ts:Date.now(),pw:pw,name:(u.displayName||u.email),email:u.email}).then(function(){say("Pengajuan terkirim. Status: menunggu pengawas menambahkan sekolah dan menyetujui. Halaman akan terbuka otomatis setelah disetujui.")},function(e){say(e&&e.code==="permission-denied"?DENIED:"Gagal mengirim, coba lagi.")})}
-async function addApprove(u,n){
-  var g=REG[u]||{},pw=ME.owner?(g.pw||UID):UID,nama=g.nama||("Sekolah "+n);
-  if(APPR[n]){toast("Sekolah ini sudah memiliki operator yang disetujui");return}
-  if(OWN[n]&&OWN[n].uid!==pw&&!OWN[n].dflt){toast("Sekolah ini sudah menjadi binaan pengawas lain");return}
-  try{var cur=((BIN[pw]||{}).schools)||{};
-    if(!cur[n]){
-      var sc=Object.assign({},cur);sc[n]={nama:nama,ts:Date.now()};await DB.doc("binaan/"+pw).set(bdoc(pw,sc));masAddOne(n,nama)}
-    await DB.doc("appr/"+n).set({uid:u,ts:Date.now(),pw:pw});toast("Sekolah ditambahkan dan operator disetujui")}
-  catch(e){console.error(e);fail()}}
+function say(t){$("pmsg").textContent=t}
 async function pgo(){
   var n=$("ps").value;if(!n)return;
-  if(!LIVE){if(n==="__baru")return;location.hash="sekolah-"+n;return}
-  if(n==="__baru"){regNew();return}
+  if(!LIVE){location.hash="sekolah-"+n;return}
   var a=APPR[n],g=REG[UID],d=DEC[UID];
   if(!a){try{var ax=await DB.doc("appr/"+n).get();if(ax.exists)a=ax.data()}catch(e){}}
   if(a&&a.uid===UID){location.hash="sekolah-"+n;return}
@@ -512,89 +462,61 @@ async function pgo(){
   if(ME.npsn){say("Akun Anda sudah terhubung ke sekolah lain.");return}
   var rj=false,mv=false;
   if(g&&g.npsn===n){mv=g.pw!==OWN[n].uid;rj=!!(d&&d.npsn===n&&d.ts>g.ts);if(!rj&&!mv){say("Pendaftaran Anda masih menunggu persetujuan pengawas.");return}}
-  DB.doc("reg/"+UID).set({npsn:n,ts:Date.now(),pw:OWN[n].uid,name:(AUTH.currentUser.displayName||AUTH.currentUser.email),email:AUTH.currentUser.email}).then(function(){say(mv?"Pengawas sekolah Anda telah berubah. Pengajuan baru sudah dikirim ke pengawas yang baru, tunggu persetujuannya lalu masuk lagi.":rj?"Pendaftaran sebelumnya ditolak. Pengajuan baru sudah dikirim ke pengawas, tunggu persetujuannya lalu masuk lagi.":"Pendaftaran terkirim. Status: menunggu persetujuan pengawas. Halaman akan terbuka otomatis setelah disetujui.")},function(e){say(e&&e.code==="permission-denied"?DENIED:"Gagal mendaftar, coba lagi.")})}
+  DB.doc("reg/"+UID).set({npsn:n,ts:Date.now(),pw:OWN[n].uid,name:(AUTH.currentUser.displayName||AUTH.currentUser.email),email:AUTH.currentUser.email}).then(function(){say(mv?"Pengawas sekolah Anda telah berubah. Pengajuan baru sudah dikirim ke pengawas yang baru, tunggu persetujuannya lalu masuk lagi.":rj?"Pendaftaran sebelumnya ditolak. Pengajuan baru sudah dikirim ke pengawas, tunggu persetujuannya lalu masuk lagi.":"Pendaftaran terkirim. Tunggu persetujuan pengawas, lalu masuk lagi.")},function(){say("Gagal mendaftar, coba lagi.")})}
 function approve(u,n){if(APPR[n]){toast("Sekolah ini sudah memiliki operator yang disetujui");return}
   DB.doc("appr/"+n).set({uid:u,ts:Date.now(),pw:(OWN[n]||{uid:UID}).uid}).then(function(){toast("Operator disetujui")},fail)}
 function addSchool(n,nama){if(!n){toast("Pilih sekolah dulu");return}
+  if(Object.keys((BIN[tp()]||{}).schools||{}).length>=MAX_SEKOLAH){toast("Satu pengawas maksimal "+MAX_SEKOLAH+" sekolah binaan");return}
   if(OWN[n]){toast(OWN[n].uid===tp()?"Sekolah sudah ada di daftar binaan Anda":"Sekolah ini sudah menjadi binaan pengawas lain");return}
   var sc=Object.assign({},(BIN[tp()]||{}).schools||{});sc[n]={nama:nama,ts:Date.now()};
-  DB.doc("binaan/"+tp()).set(bdoc(tp(),sc)).then(function(){toast("Sekolah ditambahkan")},fail);return true}
-function delSchool(n,pwx){var o=OWN[n],pw=pwx||(o&&o.uid)||tp();
-  if(!LIVE||ME.role!=="pengawas"||!(ME.owner||pw===UID)){toast("Hanya admin atau pengawas pembina sekolah ini yang dapat menghapus");return}
-  var b=BIN[pw]||{},sc=Object.assign({},b.schools||{}),nm=(sc[n]&&sc[n].nama)||MAS[n]||("Sekolah "+n);
-  if(!sc[n]){toast("Sekolah ini tidak ada di daftar binaan");return}
-  if(!confirm("Hapus "+nm+" dari daftar sekolah binaan?"+(APPR[n]?" Akun operatornya juga akan diputus.":"")+" Dokumen yang sudah diunggah tidak ikut terhapus."))return;
-  delete sc[n];
-  DB.doc("binaan/"+pw).set(bdoc(pw,sc)).then(function(){if(APPR[n])DB.doc("appr/"+n).delete();SEL.delete(n);chkRender();if(location.hash==="#sekolah-"+n)location.hash="daftar";toast("Sekolah dihapus dari daftar binaan")},fail)}
+  DB.doc("binaan/"+tp()).set({schools:sc,nama:bnm()}).then(function(){toast("Sekolah ditambahkan")},fail);return true}
+function delSchool(n){var sc=Object.assign({},(BIN[tp()]||{}).schools||{});delete sc[n];
+  DB.doc("binaan/"+tp()).set({schools:sc,nama:bnm()}).then(function(){if(APPR[n])DB.doc("appr/"+n).delete();toast("Sekolah dilepas")},fail)}
 
 var TP=null,OWNERUID=null,MAS={},SEL=new Set();MASTER.forEach(function(x){MAS[x[0]]=x[1]});
 function tp(){return TP||UID}
-var BTAB="own";
-function selReset(){SEL=new Set();$("bq").value="";BTAB=Object.keys((BIN[tp()]||{}).schools||{}).length?"own":"add"}
-function selCount(){}
+function selReset(){SEL=new Set(Object.keys((BIN[tp()]||{}).schools||{}));$("bq").value=""}
+function selCount(){$("bcnt").textContent="(dipilih "+SEL.size+" dari "+MAX_SEKOLAH+")"}
 function chkRender(){
-  var pw=tp(),bs=(BIN[pw]||{}).schools||{},q=$("bq").value.trim().toLowerCase(),L={};
-  Object.keys(MAS).forEach(function(n){L[n]=MAS[n]});Object.keys(bs).forEach(function(n){L[n]=bs[n].nama||L[n]||("Sekolah "+n)});
-  var nm=function(n){return String(L[n]||bs[n]&&bs[n].nama||n)},
-      oth=function(n){var o=OWN[n];return !!(o&&o.uid!==pw&&!o.dflt)},
-      hit=function(n){return !q||n.indexOf(q)>=0||nm(n).toLowerCase().indexOf(q)>=0},
-      srt=function(a,b){return nm(a).localeCompare(nm(b))},
-      all=Object.keys(L),
-      lOwn=Object.keys(bs),
-      lAdd=all.filter(function(n){return !bs[n]&&!oth(n)}),
-      lOth=ME.owner?all.filter(function(n){return !bs[n]&&oth(n)}):[];
-  if(!ME.owner&&BTAB==="oth")BTAB="own";
-  var tot=lOwn.length+SEL.size;
-  $("bstat").innerHTML='<span>Binaan tersimpan: <b>'+lOwn.length+'</b> sekolah</span><span>Tersedia: <b>'+lAdd.length+'</b></span>'+(ME.owner?'<span>Dibina pengawas lain: <b>'+lOth.length+'</b></span>':'');
-  var tb=function(k,t){return '<button type="button" class="btn'+(BTAB===k?' on':'')+'" data-btab="'+k+'">'+t+'</button>'};
-  $("btabs").innerHTML=tb("own","Binaan ("+lOwn.length+")")+tb("add","Tambah sekolah ("+lAdd.length+")")+(ME.owner?tb("oth","Dibina pengawas lain ("+lOth.length+")"):"");
-  var row=function(n,sub,right,left){return '<div class="brow">'+(left||"")+'<span class="tx">'+esc(nm(n))+'<small>'+esc(n)+(sub?' · '+sub:'')+'</small></span>'+(right||"")+'</div>'};
-  var h="";
-  if(BTAB==="own"){var a=lOwn.filter(hit).sort(srt);
-    h=a.length?a.map(function(n){return row(n,APPR[n]?"operator sudah terhubung":"belum ada operator",'<button type="button" class="btn rm" data-bdel="'+esc(n)+'" data-bpw="'+esc(pw)+'">Hapus</button>')}).join(""):(lOwn.length?"Tidak ada yang cocok dengan pencarian.":"Belum ada sekolah binaan. Buka tab Tambah sekolah untuk memilih.")}
-  else if(BTAB==="add"){var a2=lAdd.filter(hit).sort(srt);
-    h=a2.length?a2.map(function(n){var on=SEL.has(n);return row(n,"",on?'<button type="button" class="btn rm" data-bdel="'+esc(n)+'" data-bpw="'+esc(pw)+'">Hapus</button>':"",'<input type="checkbox" data-bc="'+esc(n)+'"'+(on?' checked':'')+'>')}).join(""):(lAdd.length?"Tidak ada yang cocok dengan pencarian.":"Semua sekolah sudah menjadi binaan.")}
-  else{var a3=lOth.filter(hit).sort(srt);
-    h=a3.length?a3.map(function(n){var u=OWN[n].uid;return row(n,"dibina oleh "+esc(pwName(u)),'<button type="button" class="btn rm" data-bdel="'+esc(n)+'" data-bpw="'+esc(u)+'">Hapus</button>')}).join(""):"Tidak ada sekolah yang dibina pengawas lain."}
-  $("bchk").innerHTML=h;
-  $("bsrow").hidden=BTAB!=="add";$("bsave").textContent=SEL.size?"Simpan "+SEL.size+" sekolah terpilih":"Simpan pilihan";$("bsave").disabled=!SEL.size}
-function openOps(){TP=UID;selReset();chkRender();$("dop").showModal();opList()}
+  var own=(BIN[tp()]||{}).schools||{},q=$("bq").value.trim().toLowerCase(),L={};
+  Object.keys(MAS).forEach(function(n){L[n]=MAS[n]});Object.keys(own).forEach(function(n){if(!L[n])L[n]=own[n].nama});
+  var arr=Object.keys(L).map(function(n){return [n,L[n]]}).filter(function(a){return !q||a[0].indexOf(q)>=0||String(a[1]).toLowerCase().indexOf(q)>=0}).sort(function(a,b){return String(a[1]).localeCompare(String(b[1]))});
+  $("bchk").innerHTML=arr.length?arr.map(function(a){var n=a[0],o=OWN[n],other=!!(o&&o.uid!==tp()&&!o.dflt);
+    return '<label style="display:flex;gap:8px;align-items:center;padding:4px 2px;'+(other?'opacity:.55':'')+'"><input type="checkbox" data-bc="'+esc(n)+'"'+(SEL.has(n)?' checked':'')+(other?' disabled':'')+'><span>'+esc(a[1])+' <small class="note">'+esc(n)+(other?' · binaan pengawas lain':'')+'</small></span></label>'}).join(""):"Tidak ada sekolah yang cocok.";
+  selCount()}
+function openOps(){TP=UID;$("pnm").value=bnm();selReset();chkRender();$("dop").showModal();opList()}
 $("bq").addEventListener("input",chkRender);
-$("tpw").addEventListener("change",function(){TP=this.value;selReset();chkRender()});
+$("tpw").addEventListener("change",function(){TP=this.value;$("pnm").value=bnm();selReset();chkRender()});
 $("bchk").addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.bc)return;
-  var saved=Object.keys((BIN[tp()]||{}).schools||{}).length;
-  if(t.checked){SEL.add(t.dataset.bc)}else SEL.delete(t.dataset.bc);chkRender()});
+  if(t.checked){if(SEL.size>=MAX_SEKOLAH){t.checked=false;toast("Maksimal "+MAX_SEKOLAH+" sekolah binaan");return}SEL.add(t.dataset.bc)}else SEL.delete(t.dataset.bc);selCount()});
 async function saveSel(){
-  var pw=tp(),cur=(BIN[pw]||{}).schools||{},ns=Object.assign({},cur),fresh=[];
-  SEL.forEach(function(n){if(!cur[n]){ns[n]={nama:MAS[n]||"Sekolah "+n,ts:Date.now()};fresh.push(n)}});
-  if(!fresh.length){toast("Centang sekolah yang ingin ditambahkan dulu");return}
-  var blocked=[];
-  for(var i=0;i<fresh.length;i++){try{var ax=await DB.doc("appr/"+fresh[i]).get();if(ax.exists&&(ax.data()||{}).pw!==pw)blocked.push(ns[fresh[i]].nama)}catch(e){}}
+  var cur=(BIN[tp()]||{}).schools||{},ns={},removed=[];
+  if(SEL.size>MAX_SEKOLAH){toast("Maksimal "+MAX_SEKOLAH+" sekolah binaan");return}
+  SEL.forEach(function(n){ns[n]=cur[n]||{nama:MAS[n]||"Sekolah "+n,ts:Date.now()}});
+  Object.keys(cur).forEach(function(n){if(!SEL.has(n))removed.push(n)});
+  var fresh=Object.keys(ns).filter(function(n){return !cur[n]}),blocked=[];
+  for(var i=0;i<fresh.length;i++){try{var ax=await DB.doc("appr/"+fresh[i]).get();if(ax.exists&&(ax.data()||{}).pw!==tp())blocked.push(ns[fresh[i]].nama)}catch(e){}}
   if(blocked.length){toast("Sudah punya operator yang disetujui admin/pengawas lain: "+blocked.join(", ")+". Hubungi admin utama.");return}
-  try{await DB.doc("binaan/"+pw).set(bdoc(pw,ns));BIN[pw]=Object.assign({},BIN[pw]||{},bdoc(pw,ns));SEL=new Set();$("bq").value="";BTAB="own";chkRender();toast(fresh.length+" sekolah ditambahkan ke binaan")}catch(e){fail()}}
+  var linked=removed.filter(function(n){return APPR[n]});
+  if(linked.length&&!confirm("Melepas "+linked.length+" sekolah yang sudah punya operator akan memutus akun operatornya. Lanjutkan?"))return;
+  try{await DB.doc("binaan/"+tp()).set({schools:ns,nama:bnm()});linked.forEach(function(n){DB.doc("appr/"+n).delete()});toast("Pilihan sekolah binaan disimpan")}catch(e){fail()}}
 function parseMas(t){var o={},bad=0;t.split(/\r?\n/).forEach(function(l){l=l.trim();if(!l)return;var m=/^(\d{5,10})\s*[;,\t]\s*(.+)$/.exec(l);if(m)o[m[1]]=m[2].trim().toUpperCase();else bad++});return {o:o,bad:bad}}
-function masAddOne(n,nama){if(MAS[n])return;var f={};f["schools."+n]=nama;DB.doc("master/sekolah").update(f).catch(function(e){console.error(e)})}
 async function masAdd(){var r=parseMas($("mta").value),n=Object.keys(r.o).length;
   if(!n){toast("Format: NPSN;NAMA SEKOLAH, satu per baris");return}
   try{await DB.doc("master/sekolah").set({schools:Object.assign({},MAS,r.o),ownerUid:UID});$("mta").value="";toast(n+" sekolah ditambahkan/diperbarui"+(r.bad?", "+r.bad+" baris dilewati":""))}catch(e){fail()}}
 async function masDel(){var n=$("mdn").value.trim();if(!MAS[n]){toast("NPSN tidak ada di daftar");return}
   var o=Object.assign({},MAS);delete o[n];try{await DB.doc("master/sekolah").set({schools:o,ownerUid:UID});$("mdn").value="";toast("Dihapus dari daftar")}catch(e){fail()}}
-async function notPw(){
-  var m=$("lmsg"),b=$("reqp"),u=AUTH&&AUTH.currentUser;m.style.color="#d9364a";
-  try{
-    var r=DB.doc("preq/"+UID),s=await r.get();
-    if(!s.exists&&AUTOREQ&&u){AUTOREQ=false;await r.set({name:u.displayName||u.email,email:u.email,ts:Date.now()});s=await r.get()}
-    if(s.exists){
-      if(u&&(s.data().name||"")!==(u.displayName||u.email))r.set({name:u.displayName||u.email},{merge:true}).catch(function(){});
-      m.style.color="#b7791f";b.hidden=true;
-      m.textContent="Menunggu persetujuan admin. Pengajuan pengawas Anda sudah terkirim. Halaman ini akan terbuka otomatis setelah disetujui.";
-      if(!window.AWATCH){window.AWATCH=1;DB.doc("admins/"+UID).onSnapshot(function(x){if(x.exists)location.reload()},function(){})}
-      return}
-  }catch(e){console.error(e)}
-  m.textContent="Akun ini belum terdaftar sebagai pengawas. Anda bisa mengajukan agar disetujui admin utama.";b.hidden=false}
+function fillPs(){var u=$("pp").value,pv=$("ps").value,L=SCH.filter(function(x){return x.pw===u});
+  $("ps").innerHTML=L.length?L.map(function(x){return '<option value="'+esc(x.npsn)+'">'+esc(x.nama)+' ('+esc(x.npsn)+')</option>'}).join(""):'<option value="">Belum ada sekolah terdaftar</option>';
+  if(pv&&L.some(function(x){return x.npsn===pv}))$("ps").value=pv;else if(ME.npsn&&L.some(function(x){return x.npsn===ME.npsn}))$("ps").value=ME.npsn}
+$("pp").addEventListener("change",fillPs);
+async function savePn(){var t=$("pnm").value.trim();if(t.length<3){toast("Isi nama pengawas, minimal 3 huruf");return}
+  var sc=(BIN[tp()]||{}).schools||{};
+  try{await DB.doc("binaan/"+tp()).set({schools:sc,nama:t});toast("Nama pengawas disimpan")}catch(e){fail()}}
+function notPw(){$("lmsg").textContent="Akun ini belum terdaftar sebagai pengawas. Anda bisa mengajukan agar disetujui admin utama.";$("reqp").hidden=false}
 async function reqPw(){var u=AUTH.currentUser;if(!u)return;
-  try{await DB.doc("preq/"+UID).set({name:u.displayName||u.email,email:u.email,ts:Date.now()});notPw()}
-  catch(e){console.error(e);$("lmsg").textContent=(e&&e.code==="permission-denied")?"Pengajuan ditolak server: aturan Firestore untuk koleksi preq belum mengizinkan akun ini menulis. Hubungi admin utama.":"Gagal mengirim pengajuan ("+((e&&e.code)||"coba lagi")+")."}}
+  try{await DB.doc("preq/"+UID).set({name:u.displayName||u.email,email:u.email,ts:Date.now()});$("lmsg").textContent="Pengajuan terkirim. Setelah disetujui admin utama, muat ulang halaman lalu klik Pengawas.";$("reqp").hidden=true}
+  catch(e){$("lmsg").textContent="Gagal mengirim pengajuan. Coba lagi."}}
 function ownList(){var ob=$("ownbox");ob.hidden=!ME.owner;$("tpbox").hidden=!ME.owner;if(!ME.owner)return;
   var cv=tp(),oh='<option value="'+UID+'">Saya (admin utama)</option>';Object.keys(ADM).forEach(function(u){if(u!==UID)oh+='<option value="'+esc(u)+'">'+esc(pwName(u))+'</option>'});$("tpw").innerHTML=oh;$("tpw").value=cv;
   $("mcnt").textContent=Object.keys(MAS).length+" sekolah di daftar master. Sekolah yang belum dicentang pengawas otomatis menjadi binaan Anda.";
@@ -602,16 +524,13 @@ function ownList(){var ob=$("ownbox");ob.hidden=!ME.owner;$("tpbox").hidden=!ME.
   $("pq").innerHTML=pk.length?pk.map(function(u){return '<div class="rowx">'+esc(PREQ[u].name||"Tanpa nama")+' ('+esc(PREQ[u].email||"")+') <button class="btn go" data-pok="'+esc(u)+'">Setujui</button> <button class="btn" data-prej="'+esc(u)+'">Tolak</button></div>'}).join(""):"Tidak ada permintaan.";
   $("pl").innerHTML=Object.keys(ADM).map(function(u){var a=ADM[u]||{};
     return '<div class="rowx">'+(u===UID?"Anda (admin utama)":esc(a.name||("UID "+u.slice(0,8)+"..."))+(a.email?" ("+esc(a.email)+")":""))+((u===UID||a.owner)?"":' <button class="btn" data-pdel="'+esc(u)+'">Cabut</button>')+'</div>'}).join("")||"Belum ada data."}
-function pwOk(u){var q=PREQ[u]||{};DB.doc("admins/"+u).set({ok:true,name:q.name||"",email:q.email||"",by:UID,ts:Date.now()}).then(function(){return DB.doc("pubpw/"+u).set({name:q.name||q.email||"Pengawas"})}).then(function(){return DB.doc("preq/"+u).delete()}).then(function(){toast("Pengawas disetujui")},fail)}
+function pwOk(u){var q=PREQ[u]||{};DB.doc("admins/"+u).set({ok:true,name:q.name||"",email:q.email||"",by:UID,ts:Date.now()}).then(function(){return DB.doc("preq/"+u).delete()}).then(function(){toast("Pengawas disetujui")},fail)}
 async function opList(){ownList();
   var L=ME.owner?SCH:mine(),P=pend(),ids=[];P.forEach(function(p){ids.push(p.uid)});L.forEach(function(s){if(APPR[s.npsn])ids.push(APPR[s.npsn].uid)});
   ids=ids.filter(function(i){return i.indexOf("seed-")!==0});var ps={};
   Object.keys(REG).forEach(function(u){ps[u]=REG[u]});
   var nm=function(u){return u.indexOf("seed-")===0?"Operator arsip awal":esc((ps[u]&&(ps[u].name||ps[u].email))||"Pengguna")};
-  $("rq").innerHTML=P.length?P.map(function(p){var o=OWN[p.npsn],nmS=o?o.nama:((REG[p.uid]||{}).nama||p.npsn);
-    var by=o&&o.uid!==UID?' <small class="note">(pengawas: '+esc((ADM[o.uid]||{}).name||(ADM[o.uid]||{}).email||'lain')+')</small>':'';
-    var bt=p.manual?'<button class="btn go" data-addok="'+esc(p.uid)+'" data-sc="'+esc(p.npsn)+'">Tambah sekolah dan setujui</button>':'<button class="btn go" data-ok="'+esc(p.uid)+'" data-sc="'+esc(p.npsn)+'">Setujui</button>';
-    return '<div class="rowx">'+nm(p.uid)+(p.manual?' meminta sekolah baru: ':' mendaftar di ')+esc(nmS)+(p.manual?' <small class="note">(NPSN '+esc(p.npsn)+')</small>':'')+by+' '+bt+' <button class="btn" data-rej="'+esc(p.uid)+'" data-sc="'+esc(p.npsn)+'">Tolak</button></div>'}).join(""):"Tidak ada permintaan.";
+  $("rq").innerHTML=P.length?P.map(function(p){return '<div class="rowx">'+nm(p.uid)+' mendaftar di '+esc(OWN[p.npsn].nama)+(OWN[p.npsn].uid!==UID?' <small class="note">(pengawas: '+esc(pwName(OWN[p.npsn].uid))+')</small>':'')+' <button class="btn go" data-ok="'+esc(p.uid)+'" data-sc="'+esc(p.npsn)+'">Setujui</button> <button class="btn" data-rej="'+esc(p.uid)+'" data-sc="'+esc(p.npsn)+'">Tolak</button></div>'}).join(""):"Tidak ada permintaan.";
   var A=L.filter(function(s){return APPR[s.npsn]});
   $("ap").innerHTML=A.length?A.map(function(s){return '<div class="rowx">'+nm(APPR[s.npsn].uid)+', '+esc(s.nama)+' <button class="btn" data-adel="'+esc(s.npsn)+'">Hapus akun</button></div>'}).join(""):"Belum ada operator yang disetujui.";
 }
@@ -630,7 +549,6 @@ document.addEventListener("click",function(e){
   else if(b.id==="spw"){var iw=$("apw"),sh=iw.type==="password";iw.type=sh?"text":"password";$("apw2").type=iw.type;b.textContent=sh?"Sembunyikan":"Lihat"}
   else if(b.id==="out")openAcc()
   else if(b.id==="cpb")changePw()
-  else if(b.id==="cnb")saveName()
   else if(b.id==="rver"){AUTH.currentUser.sendEmailVerification().then(function(){toast("Email verifikasi dikirim")},function(){toast("Gagal mengirim, coba lagi nanti")})}
   else if(b.id==="logout")AUTH.signOut().then(function(){location.hash="masuk";location.reload()})
   else if(b.id==="eacts")openEd()
@@ -638,19 +556,18 @@ document.addEventListener("click",function(e){
   else if(b.id==="esave")saveEd()
   else if(d.mv){mvEd(+d.i,+d.mv)}
   else if(d.rm){if(confirm("Hapus aktivitas ini? Dokumen dan status validasinya tidak akan tampil lagi.")){EDIT.splice(+d.i,1);edRender()}}
-  else if(d.addok)addApprove(d.addok,d.sc);
   else if(d.ok)approve(d.ok,d.sc);
   else if(d.rej)DB.doc("dec/"+d.rej).set({npsn:d.sc,ts:Date.now(),pw:(OWN[d.sc]||{uid:UID}).uid}).then(function(){toast("Permintaan ditolak")},fail);
   else if(d.adel)DB.doc("appr/"+d.adel).delete().then(function(){toast("Akun operator dihapus. Sekolah bisa didaftar ulang.")},fail);
-  else if(d.btab){BTAB=d.btab;chkRender()}
-  else if(d.bdel){if(d.bpw&&!(((BIN[d.bpw]||{}).schools||{})[d.bdel])){SEL.delete(d.bdel);chkRender()}else delSchool(d.bdel,d.bpw)}
+  else if(d.bdel)delSchool(d.bdel);
   else if(d.pok)pwOk(d.pok)
   else if(d.prej)DB.doc("preq/"+d.prej).delete().then(function(){toast("Permintaan ditolak")},fail)
-  else if(d.pdel){if(confirm("Cabut hak pengawas akun ini? Sekolah binaannya tetap tersimpan."))DB.doc("admins/"+d.pdel).delete().then(function(){DB.doc("pubpw/"+d.pdel).delete().catch(function(){});toast("Hak pengawas dicabut")},fail)}
+  else if(d.pdel){if(confirm("Cabut hak pengawas akun ini? Sekolah binaannya tetap tersimpan."))DB.doc("admins/"+d.pdel).delete().then(function(){toast("Hak pengawas dicabut")},fail)}
   else if(b.id==="reqp")reqPw()
-  else if(b.id==="bcus"){var n=$("bn").value.trim(),nm=$("bnm").value.trim();if(!/^\d{5,10}$/.test(n)||!nm){toast("Isi NPSN (angka) dan nama sekolah");return}if(addSchool(n,nm.toUpperCase())){masAddOne(n,nm.toUpperCase());SEL.add(n);chkRender()}$("bn").value="";$("bnm").value=""}
-  else if(b.id==="ops"||b.id==="ops2")openOps()
+  else if(b.id==="bcus"){var n=$("bn").value.trim(),nm=$("bnm").value.trim();if(!/^\d{5,10}$/.test(n)||!nm){toast("Isi NPSN (angka) dan nama sekolah");return}if(addSchool(n,nm.toUpperCase())){SEL.add(n);chkRender()}$("bn").value="";$("bnm").value=""}
+  else if(b.id==="ops")openOps()
   else if(b.id==="bsave")saveSel()
+  else if(b.id==="pnsv")savePn()
   else if(b.id==="madd")masAdd()
   else if(b.id==="mdel")masDel()
   else if(d.open)location.hash="sekolah-"+d.open;
@@ -668,31 +585,28 @@ document.addEventListener("click",function(e){
 });
 ["q","fTahap","fStatus"].forEach(function(i){$(i).addEventListener("input",render)});
 window.addEventListener("hashchange",route);
-$("pp").addEventListener("change",function(){$("ps").innerHTML="";fillPick()});
-$("ps").addEventListener("change",function(){$("pnew").hidden=this.value!=="__baru"});
 
 var AERR={"auth/network-request-failed":"Koneksi internet bermasalah.","auth/user-disabled":"Akun ini dinonaktifkan.","auth/requires-recent-login":"Silakan keluar lalu masuk lagi, kemudian ulangi.","auth/missing-password":"Isi kata sandi.","auth/invalid-credential":"Email atau kata sandi salah.","auth/wrong-password":"Email atau kata sandi salah.","auth/user-not-found":"Email atau kata sandi salah.","auth/email-already-in-use":"Email sudah terdaftar. Silakan masuk.","auth/weak-password":"Kata sandi minimal 6 karakter.","auth/invalid-email":"Format email tidak valid.","auth/too-many-requests":"Terlalu banyak percobaan, coba lagi nanti."};
 function goLogin(w){
-  if(!LIVE){if(CFG){pendingW=w;var seen=false;try{seen=localStorage.getItem("spmi-seen")==="1"}catch(e){}setMode(seen?"in":"up");$("dauth").showModal();return}location.hash=w==="sekolah"?"pilih":"daftar";return}
+  if(!LIVE){if(CFG){pendingW=w;setMode("in");$("dauth").showModal();return}location.hash=w==="sekolah"?"pilih":"daftar";return}
   if(w==="pengawas"&&ME.role!=="pengawas"){notPw();return}
   $("lmsg").textContent="";location.hash=w==="sekolah"?"pilih":"daftar"}
 var AMODE="in";
-function setMode(m){AMODE=m;$("atl").textContent=(m==="in"?"Masuk":"Daftar akun baru")+(pendingW?" sebagai "+({pengawas:"Pengawas",sekolah:"Satuan Pendidikan"})[pendingW]:"");$("anm").hidden=$("apw2").hidden=m==="in";
-  $("asub").textContent=m==="in"?"Masuk":"Kirim pendaftaran";$("afor").hidden=false;$("amsg").textContent="";
+function setMode(m){AMODE=m;$("atl").textContent=m==="in"?"Masuk":"Buat akun baru";$("anm").hidden=$("apw2").hidden=m==="in";
+  $("asub").textContent=m==="in"?"Masuk":"Buat akun";$("afor").hidden=m!=="in";$("amsg").textContent="";
   $("tin").className="btn"+(m==="in"?" go":"");$("tup").className="btn"+(m==="up"?" go":"");
-  $("apw").autocomplete=m==="in"?"current-password":"new-password";var NT={pengawas:"Akun pengawas perlu disetujui <b>admin utama</b>. Setelah dikirim, statusnya <b>Menunggu persetujuan admin</b> dan halaman terbuka otomatis saat disetujui.",sekolah:"Setelah akun dibuat, pilih sekolah Anda. Pendaftaran dikirim ke pengawas sekolah itu dan berstatus <b>Menunggu persetujuan pengawas</b>."};
-  $("anote").hidden=!(m==="up"&&pendingW);$("anote").innerHTML=NT[pendingW]||""}
+  $("apw").autocomplete=m==="in"?"current-password":"new-password"}
 function amsg(t,ok){var m=$("amsg");m.textContent=t;m.style.color=ok?"#1a7f4b":"#d9364a"}
 async function authSubmit(){var em=$("aem").value.trim(),pw=$("apw").value,nm=$("anm").value.trim(),bt=$("asub");amsg("");
   if(!/^\S+@\S+\.\S+$/.test(em)){amsg("Isi email dengan format yang benar.");return}
   if(pw.length<6){amsg("Kata sandi minimal 6 karakter.");return}
   if(AMODE==="up"){if(!nm){amsg("Isi nama lengkap.");return}if(pw!==$("apw2").value){amsg("Ulangi kata sandi tidak sama.");return}}
   bt.disabled=true;
-  try{if(AMODE==="up"){AUTOREQ=(pendingW==="pengawas");var c=await AUTH.createUserWithEmailAndPassword(em,pw);
+  try{if(AMODE==="up"){var c=await AUTH.createUserWithEmailAndPassword(em,pw);
       await c.user.updateProfile({displayName:nm});
       c.user.sendEmailVerification().catch(function(){});toast("Akun dibuat. Email verifikasi dikirim ke "+em)}
     else await AUTH.signInWithEmailAndPassword(em,pw);
-    $("apw").value=$("apw2").value="";try{localStorage.setItem("spmi-seen","1")}catch(e){}$("dauth").close()}
+    $("apw").value=$("apw2").value="";$("dauth").close()}
   catch(e){amsg(AERR[e.code]||("Gagal: "+(e.message||e)))}
   bt.disabled=false}
 async function resetPw(){var em=$("aem").value.trim();
@@ -701,12 +615,7 @@ async function resetPw(){var em=$("aem").value.trim();
   catch(e){amsg(AERR[e.code]||("Gagal: "+(e.message||e)))}}
 function openAcc(){var u=AUTH.currentUser;if(!u)return;
   $("ainfo").innerHTML=esc(u.displayName||"-")+"<br>"+esc(u.email)+"<br>Peran: "+(ME.role==="pengawas"?"Pengawas":"Operator / satuan pendidikan")+"<br>Email "+(u.emailVerified?"sudah diverifikasi":"belum diverifikasi");
-  $("cnm").value=u.displayName||"";$("rver").hidden=u.emailVerified;$("cpw").value=$("npw").value="";$("cmsg").textContent="";$("dacc").showModal()}
-async function saveName(){var u=AUTH.currentUser,n=$("cnm").value.trim();if(!n){toast("Isi nama lengkap");return}
-  try{await u.updateProfile({displayName:n});
-    for(var c of ["preq","reg","pubpw"]){var r=DB.doc(c+"/"+UID),s=await r.get();if(s.exists)await r.set({name:n},{merge:true})}
-    var ai=$("ainfo").innerHTML;$("ainfo").innerHTML=esc(n)+ai.slice(ai.indexOf("<br>"));toast("Nama diperbarui")}
-  catch(e){console.error(e);fail()}}
+  $("rver").hidden=u.emailVerified;$("cpw").value=$("npw").value="";$("cmsg").textContent="";$("dacc").showModal()}
 async function changePw(){var u=AUTH.currentUser,cm=$("cmsg"),cur=$("cpw").value,nw=$("npw").value;
   var say2=function(t,ok){cm.textContent=t;cm.style.color=ok?"#1a7f4b":"#d9364a"};
   if(!cur||nw.length<6){say2("Isi kata sandi saat ini dan kata sandi baru (minimal 6 karakter).");return}
@@ -750,20 +659,19 @@ async function saveLink(){if(UPBUSY)return;
   var items=Object.assign({},SUBS[UID]||{});items[row.id]={n:name,url:url,at:stamp()};
   try{await DB.doc("subs/"+UID).set({items:items,pw:cur.pw});$("dlk").close();toast("Dokumen tersimpan")}catch(e){fail()}
   UPBUSY=false;$("lks").disabled=false}
-function openEd(){if(!ME.owner){toast("Hanya admin yang dapat mengelola daftar dokumen");return}
-  EDIT=D.map(function(r){return {id:r.id,tahap:r.tahap,akt:r.akt,ket:r.ket||""}});edRender();$("ded").showModal()}
+function openEd(){EDIT=D.map(function(r){return {id:r.id,tahap:r.tahap,akt:r.akt,ket:r.ket||""}});edRender();$("ded").showModal()}
 function edRender(){$("edl").innerHTML=EDIT.map(function(a,i){var f=function(k,p){return '<input data-f="'+k+'" data-i="'+i+'" value="'+esc(a[k])+'" placeholder="'+p+'">'};
   return '<div class="edr"><b>'+(i+1)+'</b>'+f("tahap","Tahap")+f("akt","Aktivitas / dokumen yang diminta")+f("ket","Keterangan")+'<span><button class="btn" data-mv="-1" data-i="'+i+'">↑</button> <button class="btn" data-mv="1" data-i="'+i+'">↓</button> <button class="btn" data-rm="1" data-i="'+i+'">Hapus</button></span></div>'}).join("")||"Daftar kosong."}
 function mvEd(i,d){var j=i+d;if(j<0||j>=EDIT.length)return;var t=EDIT[i];EDIT[i]=EDIT[j];EDIT[j]=t;edRender()}
 $("edl").addEventListener("input",function(e){var t=e.target;if(t.dataset&&t.dataset.f)EDIT[+t.dataset.i][t.dataset.f]=t.value});
-async function saveEd(){if(!ME.owner){toast("Hanya admin yang dapat mengelola daftar dokumen");return}
+async function saveEd(){
   if(!EDIT.length){toast("Daftar tidak boleh kosong");return}
   for(var i=0;i<EDIT.length;i++){if(!EDIT[i].tahap.trim()||!EDIT[i].akt.trim()){toast("Baris "+(i+1)+": Tahap dan Aktivitas wajib diisi");return}}
   try{await DB.doc("acts/"+((cur&&cur.pw)||UID)).set({list:EDIT.map(function(a){return {id:a.id,tahap:a.tahap.trim(),akt:a.akt.trim(),ket:(a.ket||"").trim()}})});$("ded").close();toast("Daftar dokumen disimpan")}catch(e){fail()}}
 async function startLive(u){
   if(LIVE)return;
   try{UID=u.uid;
-    var ad=await DB.doc("admins/"+UID).get();ME.admin=ad.exists;ME.owner=ad.exists&&(ad.data()||{}).owner===true;ME.role=ME.admin?"pengawas":"none";if(ME.admin){var _u=AUTH&&AUTH.currentUser,_nm=(_u&&(_u.displayName||_u.email))||(ad.data()||{}).name||(ad.data()||{}).email;if(_nm)DB.doc("pubpw/"+UID).set({name:_nm}).catch(function(e){console.error(e)})}
+    var ad=await DB.doc("admins/"+UID).get();ME.admin=ad.exists;ME.owner=ad.exists&&(ad.data()||{}).owner===true;ME.role=ME.admin?"pengawas":"none";
     LIVE=true;SCH=[];cur=null;D=[];
     var er=function(){toast("Koneksi data bermasalah, muat ulang halaman")};
     var LDK=ME.admin?["binaan","acts","verif","reg","appr","subs","dec"]:["binaan","acts","reg","dec","appr","subs"];
@@ -771,7 +679,7 @@ async function startLive(u){
     var idf=function(x){return x};
     var qs=function(n,q,get,put){q.onSnapshot(function(c){var o={};c.docs.forEach(function(x){o[x.id]=get(x.data()||{})});put(o);ready(n)},er)};
     var ds=function(n,r,get,put){r.onSnapshot(function(x){put(x.exists?get(x.data()||{}):null);ready(n)},er)};
-    qs("binaan",DB.collection("binaan"),idf,function(o){BIN=o;syncNames();if($("dop").open)chkRender()});
+    qs("binaan",DB.collection("binaan"),idf,function(o){BIN=o});
     qs("acts",DB.collection("acts"),function(x){return x.list||[]},function(o){ACTS=o});
     if(ME.admin){
       if(ME.owner)qs("verif",DB.collection("verif"),function(x){return x.st||{}},function(o){VER=o});
@@ -792,11 +700,9 @@ async function startLive(u){
       if(ME.owner&&OWNERUID!==UID&&!window.ENS){window.ENS=1;DB.doc("master/sekolah").set({schools:MAS,ownerUid:UID}).catch(function(){})}
       if(MR)sync();if($("dop").open){chkRender();ownList()}},er);
     if(ME.owner){
-      DB.collection("admins").onSnapshot(function(c){var o={};c.docs.forEach(function(x){o[x.id]=x.data()});ADM=o;syncNames();Object.keys(o).forEach(function(k){var nm=o[k].name||o[k].email||"Pengawas";if(!PUB[k]||PUB[k].name!==nm)DB.doc("pubpw/"+k).set({name:nm}).catch(function(e){console.error(e);if(!window.PWARN){window.PWARN=1;toast("Nama pengawas belum bisa disimpan untuk operator. Tambahkan aturan pubpw di Firestore lalu muat ulang.")}})});if(MR)sync()},er);
-      DB.collection("preq").onSnapshot(function(c){var o={};c.docs.forEach(function(x){o[x.id]=x.data()});PREQ=o;if(MR)sync()},function(e){console.error(e);toast("Permintaan pengawas tidak bisa dibaca"+((e&&e.code==="permission-denied")?": aturan Firestore koleksi preq belum mengizinkan admin utama membaca":""))});
+      DB.collection("admins").onSnapshot(function(c){var o={};c.docs.forEach(function(x){o[x.id]=x.data()});ADM=o;if(MR)sync()},er);
+      DB.collection("preq").onSnapshot(function(c){var o={};c.docs.forEach(function(x){o[x.id]=x.data()});PREQ=o;if(MR)sync()},er);
     }
-    if(ME.admin)DB.doc("pubpw/"+UID).set({name:u.displayName||u.email||"Pengawas"}).catch(function(e){console.error(e);if(!window.PWARN){window.PWARN=1;toast("Nama pengawas belum bisa disimpan untuk operator. Tambahkan aturan pubpw di Firestore lalu muat ulang.")}});
-    DB.collection("pubpw").onSnapshot(function(c){var o={};c.docs.forEach(function(x){o[x.id]=x.data()});PUB=o;if(MR)sync()},function(e){console.error(e)});
     $("out").hidden=false;$("out").textContent="Akun saya ("+u.email+")";
     sync();
     if(pendingW){WANT=pendingW;pendingW=null}
